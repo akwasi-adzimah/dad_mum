@@ -1,0 +1,15 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+        <linearGradient id="favicon-pill-gradient" x1="12" y1="12" x2="50" y2="50" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#537AEF"/>
+            <stop offset="1" stop-color="#29AA85"/>
+        </linearGradient>
+    </defs>
+    <rect width="64" height="64" rx="18" fill="#F4F8FF"/>
+    <g transform="rotate(-35 32 32)">
+        <rect x="16" y="26" width="32" height="14" rx="7" fill="url(#favicon-pill-gradient)"/>
+        <path d="M32 26V40" stroke="white" stroke-width="2.4" stroke-linecap="round"/>
+    </g>
+    <path d="M24 18H40" stroke="#12314A" stroke-width="3" stroke-linecap="round"/>
+    <path d="M32 10V26" stroke="#12314A" stroke-width="3" stroke-linecap="round"/>
+</svg>

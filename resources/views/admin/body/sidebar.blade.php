@@ -5,20 +5,20 @@
                     <div id="sidebar-menu">
 
                         <div class="logo-box">
-                            <a href="index.html" class="logo logo-light">
+                            <a href="{{ route('dashboard') }}" class="logo logo-light">
                                 <span class="logo-sm">
-                                    <img src="{{ asset('backend/assets/images/logo-sm.png') }}" alt="" height="22">
+                                    <img src="{{ asset('backend/assets/images/logo-pill-sm.svg') }}" alt="Dadmum Foundations logo" height="22">
                                 </span>
                                 <span class="logo-lg">
-                                    <img src="{{ asset('backend/assets/images/logo-light.png') }}" alt="" height="24">
+                                    <img src="{{ asset('backend/assets/images/logo-pill-light.svg') }}" alt="Dadmum Foundations logo" height="24">
                                 </span>
                             </a>
-                            <a href="index.html" class="logo logo-dark">
+                            <a href="{{ route('dashboard') }}" class="logo logo-dark">
                                 <span class="logo-sm">
-                                    <img src="{{ asset('backend/assets/images/logo-sm.png') }}" alt="" height="22">
+                                    <img src="{{ asset('backend/assets/images/logo-pill-sm.svg') }}" alt="Dadmum Foundations logo" height="22">
                                 </span>
                                 <span class="logo-lg">
-                                    <img src="{{ asset('backend/assets/images/logo-dark.png') }}" alt="" height="24">
+                                    <img src="{{ asset('backend/assets/images/logo-pill-dark.svg') }}" alt="Dadmum Foundations logo" height="24">
                                 </span>
                             </a>
                         </div>
@@ -42,21 +42,21 @@
                                 </a>
                             </li> -->
 
-                            <li class="menu-title">Pages</li>
+                            <!--<li class="menu-title">Pages</li>-->
 
                             <li>
-                                <a href="#sidebarAuth" data-bs-toggle="collapse">
+                                <a href="#patients" data-bs-toggle="collapse">
                                     <i data-feather="users"></i>
-                                    <span> Authentication </span>
+                                    <span> Patients </span>
                                     <span class="menu-arrow"></span>
                                 </a>
-                                <div class="collapse" id="sidebarAuth">
+                                <div class="collapse" id="patients">
                                     <ul class="nav-second-level">
                                         <li>
-                                            <a href="auth-login.html" class="tp-link">Log In</a>
+                                            <a href="{{ route('add.patient') }}" class="tp-link">Add Patient</a>
                                         </li>
                                         <li>
-                                            <a href="auth-register.html" class="tp-link">Register</a>
+                                            <a href="{{ route('all.patients') }}" class="tp-link">View Patients</a>
                                         </li>
 
 
@@ -65,21 +65,18 @@
                             </li>
 
                             <li>
-                                <a href="#sidebarError" data-bs-toggle="collapse">
-                                    <i data-feather="alert-octagon"></i>
-                                    <span> Error Pages </span>
+                                <a href="#drugs" data-bs-toggle="collapse">
+                                    <i data-feather="box"></i>
+                                    <span> Drugs </span>
                                     <span class="menu-arrow"></span>
                                 </a>
-                                <div class="collapse" id="sidebarError">
+                                <div class="collapse" id="drugs">
                                     <ul class="nav-second-level">
                                         <li>
-                                            <a href="error-404.html" class="tp-link">Error 404</a>
+                                            <a href="{{ route('all.drugs') }}" class="tp-link">View Drugs</a>
                                         </li>
                                         <li>
-                                            <a href="error-500.html" class="tp-link">Error 500</a>
-                                        </li>
-                                        <li>
-                                            <a href="error-503.html" class="tp-link">Error 503</a>
+                                            <a href="{{ route('add.drug') }}" class="tp-link">Add Drug</a>
                                         </li>
 
                                     </ul>
@@ -90,63 +87,90 @@
 
 
 
-                            <li class="menu-title mt-2">General</li>
+                            <!--<li class="menu-title mt-2">General</li>-->
 
                             <li>
-                                <a href="#sidebarBaseui" data-bs-toggle="collapse">
-                                    <i data-feather="package"></i>
-                                    <span> Components </span>
+                                <a href="#purchases" data-bs-toggle="collapse">
+                                    <i data-feather="box"></i>
+                                    <span> Purchases </span>
                                     <span class="menu-arrow"></span>
                                 </a>
-                                <div class="collapse" id="sidebarBaseui">
+                                <div class="collapse" id="purchases">
                                     <ul class="nav-second-level">
                                         <li>
-                                            <a href="ui-accordions.html" class="tp-link">Accordions</a>
+                                            <a href="{{ route('add.purchase') }}" class="tp-link">Add Purchase</a>
                                         </li>
                                         <li>
-                                            <a href="ui-alerts.html" class="tp-link">Alerts</a>
-                                        </li>
-                                        <li>
-                                            <a href="ui-badges.html" class="tp-link">Badges</a>
+                                            <a href="{{ route('all.purchases') }}" class="tp-link">View Purchases</a>
                                         </li>
 
-                                        <li>
-                                            <a href="ui-typography.html" class="tp-link">Typography</a>
-                                        </li>
+
                                     </ul>
                                 </div>
                             </li>
 
-                            <li>
-                                <a href="widgets.html" class="tp-link">
-                                    <i data-feather="aperture"></i>
-                                    <span> Widgets </span>
-                                </a>
-                            </li>
 
                             <li>
-                                <a href="#sidebarAdvancedUI" data-bs-toggle="collapse">
+                                <a href="#suppliers" data-bs-toggle="collapse">
                                     <i data-feather="cpu"></i>
-                                    <span> Extended UI </span>
+                                    <span>Suppliers</span>
                                     <span class="menu-arrow"></span>
                                 </a>
-                                <div class="collapse" id="sidebarAdvancedUI">
+                                <div class="collapse" id="suppliers">
                                     <ul class="nav-second-level">
                                         <li>
-                                            <a href="extended-carousel.html" class="tp-link">Carousel</a>
+                                            <a href="{{ route('add.supplier') }}" class="tp-link">Add Supplier</a>
                                         </li>
                                         <li>
-                                            <a href="extended-notifications.html" class="tp-link">Notifications</a>
+                                            <a href="{{ route('all.suppliers') }}" class="tp-link">View Suppliers</a>
                                         </li>
-                                        <li>
-                                            <a href="extended-offcanvas.html" class="tp-link">Offcanvas</a>
-                                        </li>
-                                        <li>
-                                            <a href="extended-range-slider.html" class="tp-link">Range Slider</a>
-                                        </li>
+
                                     </ul>
                                 </div>
                             </li>
+
+                            <li>
+                                <a href="#prescriptions" data-bs-toggle="collapse">
+                                    <i data-feather="cpu"></i>
+                                    <span>Prescriptions</span>
+                                    <span class="menu-arrow"></span>
+                                </a>
+                                <div class="collapse" id="prescriptions">
+                                    <ul class="nav-second-level">
+                                        <li>
+                                            <a href="{{ route('add.prescription') }}" class="tp-link">Add Prescription</a>
+                                        </li>
+                                        <li>
+                                            <a href="{{ route('all.prescriptions') }}" class="tp-link">View Prescriptions</a>
+                                        </li>
+
+                                    </ul>
+                                </div>
+                            </li>
+
+                            <li>
+                                <a href="#reports" data-bs-toggle="collapse">
+                                    <i data-feather="cpu"></i>
+                                    <span>Reports</span>
+                                    <span class="menu-arrow"></span>
+                                </a>
+                                <div class="collapse" id="reports">
+                                    <ul class="nav-second-level">
+                                        <li>
+                                            <a href="{{ route('all.report') }}" class="tp-link">All Reports</a>
+                                        </li>
+                                        <!--<li>
+                                          <a href="{{ route('all.suppliers') }}" class="tp-link">View Suppliers</a>
+                                        </li>-->
+
+                                    </ul>
+                                </div>
+                            </li>
+
+
+
+
+
 
 
 

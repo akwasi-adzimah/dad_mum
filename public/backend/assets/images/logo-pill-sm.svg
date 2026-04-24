@@ -1,0 +1,15 @@
+<svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+        <linearGradient id="pill-sm-gradient" x1="8" y1="8" x2="30" y2="30" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#537AEF"/>
+            <stop offset="1" stop-color="#29AA85"/>
+        </linearGradient>
+    </defs>
+    <circle cx="20" cy="20" r="18" fill="#EEF4FF"/>
+    <g transform="rotate(-35 20 20)">
+        <rect x="9" y="15" width="22" height="10" rx="5" fill="url(#pill-sm-gradient)"/>
+        <path d="M20 15V25" stroke="white" stroke-width="1.8" stroke-linecap="round"/>
+    </g>
+    <path d="M15 10H25" stroke="#12314A" stroke-width="2" stroke-linecap="round"/>
+    <path d="M20 5V15" stroke="#12314A" stroke-width="2" stroke-linecap="round"/>
+</svg>

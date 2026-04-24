@@ -10,7 +10,7 @@
         <meta http-equiv="X-UA-Compatible" content="IE=edge" />
 
         <!-- App favicon -->
-        <link rel="shortcut icon" href="{{ asset('backend/assets/images/favicon.ico') }}">
+        <link rel="icon" type="image/svg+xml" href="{{ asset('backend/assets/images/favicon-pill.svg') }}">
 
         <!-- App css -->
         <link href="{{ asset('backend/assets/css/app.min.css') }}" rel="stylesheet" type="text/css" id="app-style" />
@@ -30,32 +30,49 @@
                             <div class="col-md-7 mx-auto">
                                 <div class="mb-0 border-0 p-md-5 p-lg-0 p-4">
                                     <div class="mb-4 p-0">
-                                        <a href="index.html" class="auth-logo">
-                                            <img src="{{ asset('backend/assets/images/logo-dark.png') }}" alt="logo-dark" class="mx-auto" height="28" />
+                                        <a href="{{ url('/') }}" class="auth-logo">
+                                            <img src="{{ asset('backend/assets/images/logo-pill-dark.svg') }}" alt="Dadmum Foundations logo" class="mx-auto" height="28" />
                                         </a>
                                     </div>
 
                                     <div class="pt-0">
                                         <form method="POST" action="{{ route('register') }}" class="my-4">
                                             @csrf
+                                            @if ($errors->any())
+                                                <div class="alert alert-danger">
+                                                    Please fix the highlighted fields and try again.
+                                                </div>
+                                            @endif
                                             <div class="form-group mb-3">
                                                 <label for="name" class="form-label">Name</label>
-                                                <input class="form-control" type="text" id="name" name="name" required="" placeholder="Enter your name">
+                                                <input class="form-control @error('name') is-invalid @enderror" type="text" id="name" name="name" value="{{ old('name') }}" required="" placeholder="Enter your name">
+                                                @error('name')
+                                                    <small class="text-danger">{{ $message }}</small>
+                                                @enderror
                                             </div>
 
                                             <div class="form-group mb-3">
                                                 <label for="email" class="form-label">Email address</label>
-                                                <input class="form-control" type="email" id="email" name="email" required="" placeholder="Enter your email">
+                                                <input class="form-control @error('email') is-invalid @enderror" type="email" id="email" name="email" value="{{ old('email') }}" required="" placeholder="Enter your email">
+                                                @error('email')
+                                                    <small class="text-danger">{{ $message }}</small>
+                                                @enderror
                                             </div>
 
 
                                             <div class="form-group mb-3">
                                                 <label for="password" class="form-label">Password</label>
-                                                <input class="form-control" type="password" name="password" required="" id="password" placeholder="Enter your password">
+                                                <input class="form-control @error('password') is-invalid @enderror" type="password" name="password" required="" id="password" placeholder="Enter your password">
+                                                @error('password')
+                                                    <small class="text-danger">{{ $message }}</small>
+                                                @enderror
                                             </div>
                                             <div class="form-group mb-3">
                                                 <label for="password_confirmation" class="form-label">Confirm Password</label>
-                                                <input class="form-control" type="password" name="password_confirmation" required="" id="password_confirmation" placeholder="Confirm your password">
+                                                <input class="form-control @error('password_confirmation') is-invalid @enderror" type="password" name="password_confirmation" required="" id="password_confirmation" placeholder="Confirm your password">
+                                                @error('password_confirmation')
+                                                    <small class="text-danger">{{ $message }}</small>
+                                                @enderror
                                             </div>
 
                                             <!--<div class="form-group d-flex mb-3">

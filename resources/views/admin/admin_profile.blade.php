@@ -97,46 +97,59 @@
                                     </div>
                                 </div>
 
-                                <div class="col-lg-6 col-xl-6">
-                                    <div class="card border mb-0">
+        <div class="col-lg-6 col-xl-6">
+            <form method="POST" action="{{ route('admin.password.update') }}">
+                @csrf
 
-                                        <div class="card-header">
-                                            <div class="row align-items-center">
-                                                <div class="col">
-                                                    <h4 class="card-title mb-0">Change Password</h4>
-                                                </div><!--end col-->
-                                            </div>
-                                        </div>
+            <div class="card border mb-0">
 
-                                        <div class="card-body mb-0">
-                                            <div class="form-group mb-3 row">
-                                                <label class="form-label">Old Password</label>
-                                                <div class="col-lg-12 col-xl-12">
-                                                    <input class="form-control" type="password" placeholder="Old Password">
-                                                </div>
-                                            </div>
-                                            <div class="form-group mb-3 row">
-                                                <label class="form-label">New Password</label>
-                                                <div class="col-lg-12 col-xl-12">
-                                                    <input class="form-control" type="password" placeholder="New Password">
-                                                </div>
-                                            </div>
-                                            <div class="form-group mb-3 row">
-                                                <label class="form-label">Confirm Password</label>
-                                                <div class="col-lg-12 col-xl-12">
-                                                    <input class="form-control" type="password" placeholder="Confirm Password">
-                                                </div>
-                                            </div>
+                <div class="card-header">
+                    <div class="row align-items-center">
+                        <div class="col">
+                            <h4 class="card-title mb-0">Change Password</h4>
+                        </div><!--end col-->
+                    </div>
+                </div>
 
-                                            <div class="form-group row">
-                                                <div class="col-lg-12 col-xl-12">
-                                                    <button type="submit" class="btn btn-primary">Change Password</button>
-                                                    <button type="button" class="btn btn-danger">Cancel</button>
-                                                </div>
-                                            </div>
+                <div class="card-body mb-0">
+                    <div class="form-group mb-3 row">
+                        <label class="form-label">Old Password</label>
+                        <div class="col-lg-12 col-xl-12">
+                        <input class="form-control @error('old_password') is-invalid @enderror"  type="password" name="old_password" id="old_password" placeholder="Old Password">
+                        @error('old_password')
+                            <span class="text-danger">{{ $message }}</span>
+                        @enderror
+                        </div>
+                    </div>
+                <div class="form-group mb-3 row">
+                    <label class="form-label">New Password</label>
+                    <div class="col-lg-12 col-xl-12">
+                        <input class="form-control @error('new_password') is-invalid @enderror" type="password" name="new_password" id="new_password" placeholder="New Password">
+                        @error('new_password')
+                            <span class="text-danger">{{ $message }}</span>
+                        @enderror
+                    </div>
+                </div>
+                    <div class="form-group mb-3 row">
+                        <label class="form-label">Confirm Password</label>
+                        <div class="col-lg-12 col-xl-12">
+                            <input class="form-control @error('new_password_confirmation') is-invalid @enderror" type="password" name="new_password_confirmation" id="new_password_confirmation" placeholder="Confirm Password">
+                            @error('new_password_confirmation')
+                                <span class="text-danger">{{ $message }}</span>
+                            @enderror
+                        </div>
+                    </div>
 
-                                        </div><!--end card-body-->
-                                    </div>
+                    <div class="form-group row">
+                        <div class="col-lg-12 col-xl-12">
+                            <button type="submit" class="btn btn-primary">Change Password</button>
+                            <button type="button" class="btn btn-danger">Cancel</button>
+                        </div>
+                    </div>
+
+                </div><!--end card-body-->
+                </form>
+            </div>
                                 </div>
 
                             </div>
@@ -170,4 +183,3 @@
 
 
 @endsection
-

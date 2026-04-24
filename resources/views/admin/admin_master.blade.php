@@ -6,18 +6,27 @@
         <meta charset="utf-8" />
         <title>Dashboard</title>
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <meta name="description" content="A fully featured admin theme which can be used to build CRM, CMS, etc."/>
-        <meta name="author" content="Zoyothemes"/>
+        <meta name="description" content="For the greater good"/>
+        <meta name="author" content="Sicca"/>
         <meta http-equiv="X-UA-Compatible" content="IE=edge" />
 
         <!-- App favicon -->
-        <link rel="shortcut icon" href="{{ asset('backend/assets/images/favicon.ico') }}">
+        <link rel="icon" type="image/svg+xml" href="{{ asset('backend/assets/images/favicon-pill.svg') }}">
+
+        <link href="{{ asset('backend/assets/libs/datatables.net-bs5/css/dataTables.bootstrap5.min.css') }}" rel="stylesheet" type="text/css" />
+        <link href="{{ asset('backend/assets/libs/datatables.net-buttons-bs5/css/buttons.bootstrap5.min.css') }}" rel="stylesheet" type="text/css" />
+        <link href="{{ asset('backend/assets/libs/datatables.net-keytable-bs5/css/keyTable.bootstrap5.min.css') }}" rel="stylesheet" type="text/css" />
+        <link href="{{ asset('backend/assets/libs/datatables.net-responsive-bs5/css/responsive.bootstrap5.min.css') }}" rel="stylesheet" type="text/css" />
+        <link href="{{ asset('backend/assets/libs/datatables.net-select-bs5/css/select.bootstrap5.min.css') }}" rel="stylesheet" type="text/css" />
+
 
         <!-- App css -->
         <link href="{{ asset('backend/assets/css/app.min.css') }}" rel="stylesheet" type="text/css" id="app-style" />
 
         <!-- Icons -->
         <link href="{{ asset('backend/assets/css/icons.min.css') }}" rel="stylesheet" type="text/css" />
+
+        @vite(['resources/js/admin-toastr.js'])
 
     </head>
 
@@ -61,41 +70,102 @@
         <!-- Apexcharts JS -->
         <script src="{{ asset('backend/assets/libs/apexcharts/apexcharts.min.js') }}"></script>
 
-        <!-- for basic area chart -->
-        <script src="https://apexcharts.com/samples/assets/stock-prices.js"></script>
-
-        <!-- Widgets Init Js -->
-        <script src="{{ asset('backend/assets/js/pages/analytics-dashboard.init.js') }}"></script>
-
         <!-- App js-->
         <script src="{{ asset('backend/assets/js/app.js') }}"></script>
+        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
-        @if (session('message'))
-            @php
-                $type = session('alert-type', 'info');
-                $map = ['success' => 'success', 'error' => 'danger', 'warning' => 'warning', 'info' => 'info'];
-                $toastClass = $map[$type] ?? 'info';
-            @endphp
-            <div class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 1100;">
-                <div id="app-toast" class="toast align-items-center text-bg-{{ $toastClass }} border-0" role="alert" aria-live="assertive" aria-atomic="true" data-bs-delay="3000">
-                    <div class="d-flex">
-                        <div class="toast-body">
-                            {{ session('message') }}
-                        </div>
-                        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
-                    </div>
-                </div>
-            </div>
-            <script>
-                document.addEventListener('DOMContentLoaded', function () {
-                    var toastEl = document.getElementById('app-toast');
-                    if (toastEl && window.bootstrap && bootstrap.Toast) {
-                        var toast = new bootstrap.Toast(toastEl);
-                        toast.show();
+        <script src="{{ asset('backend/assets/libs/datatables.net/js/jquery.dataTables.min.js') }}"></script>
+
+        <!-- dataTables.bootstrap5 -->
+        <script src="{{ asset('backend/assets/libs/datatables.net-bs5/js/dataTables.bootstrap5.min.js') }}"></script>
+        <script src="{{ asset('backend/assets/libs/datatables.net-buttons/js/dataTables.buttons.min.js') }}"></script>
+        <script src="{{ asset('backend/assets/libs/datatables.net-buttons-bs5/js/buttons.bootstrap5.min.js') }}"></script>
+        <script src="{{ asset('backend/assets/libs/datatables.net-buttons/js/buttons.html5.min.js') }}"></script>
+        <script src="{{ asset('backend/assets/libs/datatables.net-buttons/js/buttons.print.min.js') }}"></script>
+        <script src="{{ asset('backend/assets/libs/datatables.net-keytable/js/dataTables.keyTable.min.js') }}"></script>
+        <script src="{{ asset('backend/assets/libs/datatables.net-responsive/js/dataTables.responsive.min.js') }}"></script>
+        <script src="{{ asset('backend/assets/libs/datatables.net-responsive-bs5/js/responsive.bootstrap5.min.js') }}"></script>
+        <script src="{{ asset('backend/assets/js/pages/datatable.init.js') }}"></script>
+
+        <script src="{{ asset('backend/assets/libs/datatables.net-select/js/dataTables.select.min.js') }}"></script>
+        <script src="{{ asset('backend/assets/libs/datatables.net-select-bs5/js/select.bootstrap5.min.js') }}"></script>
+
+        @stack('scripts')
+
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                document.addEventListener('click', function (event) {
+                    var trigger = event.target.closest('[data-confirm-delete]');
+
+                    if (!trigger) {
+                        return;
                     }
+
+                    event.preventDefault();
+
+                    var form = trigger.closest('form');
+
+                    if (!form) {
+                        return;
+                    }
+
+                    if (!window.Swal) {
+                        if (window.confirm(trigger.dataset.confirmText || 'Are you sure?')) {
+                            form.submit();
+                        }
+
+                        return;
+                    }
+
+                    Swal.fire({
+                        title: trigger.dataset.confirmTitle || 'Are you sure?',
+                        text: trigger.dataset.confirmText || 'This action cannot be undone.',
+                        icon: 'warning',
+                        showCancelButton: true,
+                        confirmButtonColor: '#d33',
+                        cancelButtonColor: '#6c757d',
+                        confirmButtonText: trigger.dataset.confirmButton || 'Yes, delete it',
+                        cancelButtonText: 'Cancel',
+                        reverseButtons: true,
+                    }).then(function (result) {
+                        if (result.isConfirmed) {
+                            form.submit();
+                        }
+                    });
                 });
-            </script>
-        @endif
+
+                var message = @json(session('message'));
+                var type = @json(session('alert-type', 'info'));
+                var mode = @json(session('alert-mode'));
+                var title = @json(session('alert-title'));
+                var fallbackTitle = {
+                    success: 'Success',
+                    error: 'Error',
+                    warning: 'Warning',
+                    info: 'Info',
+                };
+
+                if (!message) {
+                    return;
+                }
+
+                if (mode === 'sweetalert' && window.Swal) {
+                    Swal.fire({
+                        title: title || fallbackTitle[type] || 'Notice',
+                        text: message,
+                        icon: type,
+                        confirmButtonColor: '#3085d6',
+                    });
+
+                    return;
+                }
+
+                if (window.toastr) {
+                    var show = window.toastr[type] || window.toastr.info;
+                    show(message);
+                }
+            });
+        </script>
 
     </body>
 </html>
